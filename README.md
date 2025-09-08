@@ -1,6 +1,6 @@
 # Phantom Hardwood Floors - Website
 
-This is a modern, responsive website for Phantom Hardwood Floors, a premium hardwood flooring company. The site showcases their services, work, and expertise in hardwood floor installation, restoration, and maintenance.
+This is a modern, responsive website for Phantom Hardwood Floors. The site showcases their services, work, and expertise in hardwood floor installation, restoration, and maintenance.
 
 ## Technical Stack
 
