@@ -8,6 +8,7 @@ import {
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
+  const [expanded, setExpanded] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -29,9 +30,10 @@ const Navbar = () => {
     <BootstrapNavbar
       expand="lg"
       fixed="top"
-      className={`py-3 transition-all ${scrolled ? "bg-dark shadow-sm" : "bg-transparent"
-        }`}
-      variant={scrolled ? "dark" : "light"}
+      expanded={expanded}
+      onToggle={(isExpanded) => setExpanded(isExpanded)}
+      className={`py-3 transition-all ${scrolled || expanded ? "bg-dark shadow-sm" : "bg-transparent"}`}
+      variant={scrolled || expanded ? "dark" : "light"}
     >
       <Container>
         <BootstrapNavbar.Brand
@@ -45,7 +47,7 @@ const Navbar = () => {
             className="d-inline-block align-top me-2"
             alt="Phantom Hardwood Floors Logo"
           />
-          <span className={`fw-bold ${scrolled ? "text-light" : "text-dark"}`}>
+          <span className={`fw-bold ${scrolled || expanded ? "text-light" : "text-dark"}`}>
             Phantom <span className="text-accent">Hardwood</span> Floors
           </span>
         </BootstrapNavbar.Brand>
@@ -56,31 +58,31 @@ const Navbar = () => {
           <Nav className="ms-auto">
             <Nav.Link
               href="#home"
-              className={scrolled ? "text-light" : "text-dark"}
+              className={scrolled || expanded ? "text-light" : "text-dark"}
             >
               Home
             </Nav.Link>
             <Nav.Link
               href="#services"
-              className={scrolled ? "text-light" : "text-dark"}
+              className={scrolled || expanded ? "text-light" : "text-dark"}
             >
               Services
             </Nav.Link>
             <Nav.Link
               href="#about"
-              className={scrolled ? "text-light" : "text-dark"}
+              className={scrolled || expanded ? "text-light" : "text-dark"}
             >
               About
             </Nav.Link>
             <Nav.Link
               href="#gallery"
-              className={scrolled ? "text-light" : "text-dark"}
+              className={scrolled || expanded ? "text-light" : "text-dark"}
             >
               Gallery
             </Nav.Link>
             <Nav.Link
               href="#contact"
-              className={scrolled ? "text-light" : "text-dark"}
+              className={scrolled || expanded ? "text-light" : "text-dark"}
             >
               Contact
             </Nav.Link>
